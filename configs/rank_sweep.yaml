@@ -1,0 +1,11 @@
+task: nsmc            # or klue-ynat; fixed before any run
+base_model: TBD       # chosen before the first run
+seeds: [0, 1, 2]
+lora:
+  ranks: [4, 8, 16]
+  alpha_rule: 2r
+  quantized_base: [false, true]   # true = QLoRA with 4-bit NF4 base
+train:
+  learning_rate: 2.0e-4
+  batch_size: 16
+  epochs: 3
