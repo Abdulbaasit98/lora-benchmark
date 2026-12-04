@@ -1,6 +1,28 @@
 # LoRA rank sweep and QLoRA comparison
 
-Status: planned. No runs have been done yet, so there are no results in this repository.
+Status: the LoRA rank sweep is done (9 runs). The QLoRA comparison has not been run yet.
+
+## Results: LoRA rank sweep on KLUE-YNAT
+
+Base model `klue/roberta-base`, LoRA on query and value projections, alpha = 2r, 3 epochs, lr 2e-4,
+batch 16, max length 128, NVIDIA L4. KLUE-YNAT has no public test labels, so the validation split
+(9,107 headlines, 7 classes) is used as the test set.
+
+| Method | Rank | Seeds | Accuracy (mean ± std) | Macro F1 (mean ± std) | Trainable params | % of total | Peak GPU mem (GB) | Train time (s) |
+|---|---|---|---|---|---|---|---|---|
+| LoRA | 4 | 3 | 0.8699 ± 0.0007 | 0.8688 ± 0.0003 | 743,431 | 0.67% | 0.88 | 464 |
+| LoRA | 8 | 3 | 0.8710 ± 0.0021 | 0.8699 ± 0.0019 | 890,887 | 0.80% | 0.91 | 460 |
+| LoRA | 16 | 3 | 0.8716 ± 0.0017 | 0.8705 ± 0.0016 | 1,185,799 | 1.06% | 0.91 | 465 |
+
+**Finding:** going from rank 4 to rank 16 changes accuracy by 0.0017 and macro F1 by 0.0017.
+That is smaller than the standard deviation across seeds at rank 8 and 16 (about 0.002), so by the
+reporting rule below this counts as **no measurable difference**. Rank 4 trains 0.67% of the
+parameters and gives the same accuracy as rank 16 with 37% fewer trainable parameters.
+
+Peak GPU memory was under 1 GB for every run, so on this model size QLoRA's main benefit
+(lower memory) is not needed; the QLoRA runs are kept as the next step to measure the accuracy cost of 4-bit loading.
+
+Per-run results: `results/lora_r*_seed*.json`. Table: `results/summary.md`.
 
 ## Question
 

@@ -1,0 +1,18 @@
+{
+  "name": "lora_r8_seed2",
+  "quantized": false,
+  "rank": 8,
+  "seed": 2,
+  "base_model": "klue/roberta-base",
+  "eval_split": "validation (used as test)",
+  "accuracy": 0.8726254529482815,
+  "macro_f1": 0.8712070812666847,
+  "trainable_params": 890887,
+  "total_params": 111514382,
+  "peak_gpu_mem_gb": 0.912,
+  "train_seconds": 461.7,
+  "epochs": 3,
+  "lr": 0.0002,
+  "batch_size": 16,
+  "max_len": 128
+}
