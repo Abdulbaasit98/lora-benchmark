@@ -28,3 +28,12 @@ standard LoRA?
 - `configs/`: one YAML file per run configuration
 - `src/`: training and evaluation code
 - `results/`: JSON output per run, plus a summary table generated from them
+
+## Run in Colab
+
+Open the notebook directly from GitHub, select a GPU runtime, and run all cells:
+
+https://colab.research.google.com/github/Abdulbaasit98/lora-benchmark/blob/main/notebooks/lora_rank_sweep.ipynb
+
+The notebook writes one JSON file per run to `results/` and a summary table to `results/summary.md`.
+Download the `results/` folder and commit it here, or share it, so the numbers can be added to this README.
